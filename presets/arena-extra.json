@@ -1,0 +1,8 @@
+{
+  "both": [
+    {"name": "Three Strip", "params": {"Geometry": "Linear", "Amount": 0.26, "Angle": 0.75, "Spectrum": "RGB Split", "Drift": 0.0, "Red Push": 0.66, "Blue Push": 0.34}},
+    {"name": "Heat Haze", "params": {"Geometry": "Turbulent", "Amount": 0.16, "Spectrum": "Prism 8", "Turbulence": 0.72, "Drift": 0.6, "Fringe": 0.15}},
+    {"name": "Vortex", "params": {"Geometry": "Tangential", "Amount": 0.8, "Falloff": 0.3, "Spectrum": "Prism 16", "Turbulence": 0.5, "Drift": 0.5, "Fringe": 0.4}},
+    {"name": "Snare Shudder", "params": {"Geometry": "Linear", "Amount": 0.5, "Spectrum": "Prism 8", "Turbulence": 0.6, "Beat Depth": 0.85, "Beat Decay": 0.3, "Division": "1/2 Beat", "Fringe": 0.25}}
+  ]
+}

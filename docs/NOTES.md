@@ -195,3 +195,20 @@ Traps are in the repo's `AGENTS.md`. See [tilter](https://github.com/stoatworks-
 [ffgl sdk bugs](https://github.com/stoatworks-labs/fleet-notes/blob/main/notes/reference_ffgl_sdk_bugs.md), [ffgl audio bpm patterns](https://github.com/stoatworks-labs/fleet-notes/blob/main/notes/reference_ffgl_audio_bpm_patterns.md),
 [new plugin repo copy traps](https://github.com/stoatworks-labs/fleet-notes/blob/main/notes/reference_new_plugin_repo_copy_traps.md), [plugin factory presets](https://github.com/stoatworks-labs/fleet-notes/blob/main/notes/reference_plugin_factory_presets.md),
 [resolume demo kit](https://github.com/stoatworks-labs/fleet-notes/blob/main/notes/reference_resolume_demo_kit.md), **release workflow** (working-practice note, kept in Claude memory).
+
+## 0.1.9 (2026-11-28): presets in Resolume's menu
+
+Part of a fleet pass over the Resolume plugins, oldest first. Nothing in the
+lens changed: the dispersion sums premultiplied input linearly and takes alpha as
+the weights' mean, which is right for an effect (Arena hands an effect
+premultiplied pixels and reads its output the same way). No control is called
+Opacity, so Arena's dry/wet hides nothing here.
+
+- **12 Arena presets**: the eight factory rows plus Three Strip, Heat Haze,
+  Vortex and Snare Shudder, tuned offline with `abomtest --out` on the test card.
+  Vortex's first draft (Amount 0.62, Edges 0.2) barely showed on the card; it is
+  now Amount 0.8 with Edges off.
+- **Arena honours FF_EVENT_FLAG_VALUE**: picking a Preset over REST moves the
+  sliders, once the layer is rendering. On an idle layer REST shows the old
+  values, which looked like the opposite answer at first.
+- First time on Windows: plugin-bench's gate on Arena 7.27.1, software rendering.

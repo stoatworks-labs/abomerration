@@ -181,8 +181,9 @@ is the only thing on this page that no check could have established — every ch
 drives the plugin class directly or through `plugMain`, and none of them can say
 whether twenty-four controls present sensibly in somebody's inspector.
 
-**Verified, by measurement, from a clean universal build — 25 checks, all
-passing (v0.1.8):**
+**Verified, by measurement, from a clean universal build — 27 checks, all
+passing (v0.1.9; the two that drive the bundle and the OFX build need
+resolume-ofx-bridge built beside this repo):**
 
 - the GLSL field against the C++ across all four geometries, worst disagreement
   7e-07 of a frame width, **with a control case that must and does disagree**
@@ -209,7 +210,8 @@ passing (v0.1.8):**
   MediaOut, in DaVinci Resolve Studio 21.1 on macOS (2026-10-04). Never on
   Resolve's other pages, in Nuke, Natron or Vegas. Everything measured above is
   offline, on one Apple M4 Max.
-- **The Windows build is compiled in CI and has never been run.**
+- **The Windows build has run only on a VM**: Arena 7.27.1 with software
+  rendering, through plugin-bench's gate (from 0.1.9). Never on a vendor driver.
 - **The FFT buffer's frequency mapping is undocumented.** The band split is
   logarithmic in bin index, which is right for any linear-in-frequency buffer and
   merely differently weighted otherwise. Band Route is how an operator compensates.
@@ -217,15 +219,37 @@ passing (v0.1.8):**
 - **The spectral response is an approximation, not colorimetry.** Gaussian bumps
   near each primary's dominant wavelength, not the CIE 1931 colour matching
   functions. Fine for smearing a picture along a line; not a colorimetric claim.
-- **Whether Resolume honours `FF_EVENT_FLAG_VALUE`** — which is what makes the
-  preset dropdown update the sliders — is still unconfirmed across the fleet. A
-  host that ignores it renders presets correctly and shows stale knobs.
+- ~~Whether Resolume honours `FF_EVENT_FLAG_VALUE`~~ — **it does**, measured in
+  Arena 7.29 over REST (2026-11-28): picking Prism on a layer that is rendering
+  moves Arena's Amount, Geometry and Edges to the preset's values within a
+  second. On a layer that isn't rendering the REST values stay stale, so test it
+  with the effect live.
 - **The OFX and FFGL renders have not been compared pixel for pixel.** Both are
   smoke-tested and both share the field, the table and the curves by linking, but
   no test asserts they agree.
 - **`glGenerateMipmap` on an odd dimension is implementation defined**, so the OFX
   pyramid cannot match the GPU's exactly in the last row or column of a reduced
   level.
+
+## Arena-native presets (from 0.1.9)
+
+`tools/arena_presets_table.py` turns `Presets.h` into `presets/arena.json`: each
+row becomes an Arena preset that also sets the Preset choice to its name, with
+choices written by option name (looked up in `presets/arena-schema.json`,
+harvested from Arena). `presets/arena-extra.json` adds Three Strip, Heat Haze,
+Vortex and Snare Shudder. `keep` is Centre X/Y, Audio, Sync, Show Field and Mix,
+plus Arena's Opacity: the kit writes every control it isn't told to keep at its
+default. Then `stoatworks-backend/resolume-presets/arena_presets.py build .`
+writes `presets/arena/**.xml`, which `arena_presets_embed(... AB01)` compiles in,
+and `installBundled()` at the end of the constructor writes them out on first
+load inside Arena or Avenue only. `verify.sh` checks both steps are current
+(`ARENA_PRESETS_KIT` points at the kit). The vendored `ArenaPresets.*` and
+`cmake/ArenaPresets.cmake` are copies: fix the kit and re-run its `sync.sh`.
+
+Checked in Arena 7.29 over REST: all 12 recall exactly, and the kit's `shots`
+contact sheet shows each rendering. The reactive ones (Kick Punch, Abomination,
+Snare Shudder) look clean there, correctly: no audio, and depth is carved out of
+the amount.
 
 ## Siblings
 

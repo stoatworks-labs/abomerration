@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Cymbal Sizzle" uniqueId="AB01" className="SW Abomerration">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <RenderPass name="SW Abomerration" type="DryWetEffect" uniqueTypeId="AB01" uniqueId="6709944203168" baseType="DryWetEffect">
+    <Params name="Params">
+    </Params>
+    <RenderPass name="SW Abomerration" type="FFGLEffect" uniqueTypeId="AB01" uniqueId="8549932276883" baseType="Effect" dwType="Effect">
+      <Params name="Params">
+        <ParamChoice name="Geometry" T="FLOAT" default="0" value="0" storeChoices="0"/>
+        <ParamRange name="Amount" T="DOUBLE" default="0.2800000011920929" value="0.3">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Angle" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Falloff" T="DOUBLE" default="0.5" value="0.34">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Spectrum" T="FLOAT" default="1" value="1" storeChoices="0"/>
+        <ParamRange name="Turbulence" T="DOUBLE" default="0.3499999940395355" value="0.35">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Drift" T="DOUBLE" default="0.4000000059604645" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Red Push" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Green Push" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Blue Push" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Beat Depth" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Beat Decay" T="DOUBLE" default="0.44999998807907104" value="0.45">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Division" T="FLOAT" default="2" value="0" storeChoices="0"/>
+        <ParamRange name="Level Depth" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Band Depth" T="DOUBLE" default="0" value="0.9">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Band Route" T="FLOAT" default="0" value="3" storeChoices="0"/>
+        <ParamRange name="Edges" T="DOUBLE" default="0" value="0.7">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Fringe" T="DOUBLE" default="0" value="0.55">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Preset" T="FLOAT" default="0" value="6" storeChoices="0"/>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="AB01"/>
+    </RenderPass>
+  </RenderPass>
+</Preset>

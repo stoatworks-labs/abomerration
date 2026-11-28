@@ -337,6 +337,21 @@ head_ "Controls"
 ABOMTEST="$BUILD/abomtest" run_check "no dead controls" python3 tools/sweep.py
 
 # ---------------------------------------------------------------------------
+head_ "Arena presets"
+# ---------------------------------------------------------------------------
+# presets/arena.json is generated from source/Presets.h, and the XML CMake
+# compiles in is built from it by stoatworks-backend/resolume-presets. Both
+# must be current. The kit lives outside this repo, so a machine without the
+# backend checkout skips that half.
+run_check "presets/arena.json agrees with source/Presets.h" python3 tools/arena_presets_table.py --check
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [ -f "$KIT" ]; then
+    run_check "presets/arena/**.xml agrees with presets/arena.json" python3 "$KIT" build . --check
+else
+    printf '  \033[33mskip\033[0m  the XML: no preset kit at %s (set ARENA_PRESETS_KIT)\n' "$KIT"
+fi
+
+# ---------------------------------------------------------------------------
 head_ "Browser demo"
 # ---------------------------------------------------------------------------
 # The demo page holds a second copy of the shaders, and two copies drift.

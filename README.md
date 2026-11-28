@@ -9,10 +9,11 @@
 > the rendered channel offsets against the displacement the controls asked for to
 > better than a pixel, and shows the same reaction arithmetic falls out of a
 > milliseconds host and a seconds host alike (see [Status](#status)). Since then
-> it's been **loaded into Resolume Arena and confirmed working**. The OpenFX build
-> has rendered as a tool on Resolve's Fusion page (from v0.1.8, which fixed every
-> render failing there) and nowhere else, and the Windows build is compiled in CI
-> and has never been run. Check it in your own rig before trusting it in a show.
+> it's been **loaded into Resolume Arena and confirmed working**, and from v0.1.9
+> checked in Arena 7.29 on macOS and Arena 7.27.1 on Windows (software rendering)
+> through their REST APIs. The OpenFX build has rendered as a tool on Resolve's
+> Fusion page (from v0.1.8, which fixed every render failing there) and nowhere
+> else. Check it in your own rig before trusting it in a show.
 
 Sound-reactive chromatic aberration for [Resolume](https://resolume.com) Arena
 and Avenue, as an FFGL plugin, and the same lens again as an OpenFX plugin for
@@ -137,6 +138,29 @@ region with an enormous displacement looks identical to one with none, and
 because "is it hearing anything at all?" is otherwise unanswerable inside
 Resolume.
 
+**Preset** picks one of eight looks, each a fault with a cause: **Uncorrected
+Lens**, **Misregistered**, **Prism**, **Kick Punch**, **Bass Bloom**, **Cymbal
+Sizzle**, **Wrung Out** and **Abomination**. A preset never moves the optical
+centre (that's where your subject is), never touches Sync, Show Field or Mix,
+and the ones with a Beat Depth do nothing audible until Sync is set to Locked,
+because a preset that switched the transport under a running show would be worse.
+Move any covered control and Preset goes back to Custom.
+
+**Resolume's own preset menu** (the dropdown at the top of the effect's panel)
+has twelve from v0.1.9: the eight above, which also set the Preset control so the
+two agree, plus four the control doesn't have. **Three Strip** slips the red and
+blue strips vertically, hard-edged; **Heat Haze** is a small turbulent shimmer;
+**Vortex** wrings the picture round the centre in a spectrum, hard; **Snare
+Shudder** is a fast beat-locked shake on the half beat (it needs Sync on Locked,
+like the others with a beat). There's nothing to install: the first time Arena or
+Avenue loads Abomerration, it writes them into `Documents/Resolume
+Arena/Presets/Video Effects/SW Abomerration/` before Resolume reads that folder.
+They leave the optical centre, the Audio routing, Sync, Show Field, Mix and
+Arena's Opacity alone. Abomerration only replaces a preset it wrote and you
+haven't changed: edit one and yours stays, delete one and it stays gone. Delete
+the folder to get them all back, or set `STOATWORKS_ARENA_PRESETS=off` to stop it
+writing anything.
+
 ## Install
 
 Download from [Releases](https://github.com/stoatworks-labs/abomerration/releases).
@@ -173,7 +197,7 @@ macOS builds universal by default. `-DBUILD_OFX=OFF` skips the OpenFX target.
 
 ## Status
 
-`tools/verify.sh` runs 25 checks from a clean universal build, and all 25 pass.
+`tools/verify.sh` runs 27 checks from a clean universal build, and all 25 pass.
 What they show, and what they don't:
 
 | Checked | How |
@@ -185,6 +209,7 @@ What they show, and what they don't:
 | The reaction arithmetic | `--drive`, 14 assertions with no GL at all, including the bar recovery to 1.2e-07 |
 | Milliseconds and seconds hosts agree | `--clock` — the trap that would otherwise make this a thousand times fast in the only host that matters |
 | No dead controls | `tools/sweep.py`, all 24 |
+| Resolume's preset menu matches the Preset control | `tools/arena_presets_table.py --check`, and the preset kit's `build . --check` on the compiled-in XML |
 | The bundle loads in a host | `ffgltest` instantiates it through `plugMain`, not just the class |
 | It will survive codesign | the OFX plist is checked against the binary and a copy is ad-hoc signed |
 
@@ -193,12 +218,23 @@ of the checks above could establish: every one of them drives the plugin class
 directly or through `plugMain`, and none of them can say whether the twenty-four
 controls make sense in a real inspector.
 
+**Checked in Resolume from v0.1.9:**
+
+- **macOS:** Arena 7.29, through its REST API. All 12 presets in Resolume's menu
+  are listed and recall exactly, and every one renders in Arena. Picking the
+  plugin's own Preset moves Arena's sliders to the preset's values, so the knobs
+  never show stale positions.
+- **Windows:** Arena 7.27.1 on a VM with software rendering, through the
+  plugin-bench gate: the plugin registers with the right name, id and category,
+  every control the host reports matches the declared one (name, order, type,
+  range, default), the presets are written on first launch and recall exactly,
+  and the frame has content. That says nothing about a vendor graphics driver.
+
 Still not done: the **OpenFX build has only been run on Resolve's Fusion page**
 (v0.1.8 renders there as a tool in DaVinci Resolve Studio 21.1 on macOS, where
 earlier builds failed every frame), and never on Resolve's other pages or in Nuke,
-Natron or Vegas. The **Windows build is compiled in CI and has never been run**.
-Nothing here has been through a show, and no GPU other than an Apple M4 Max has
-rendered it.
+Natron or Vegas. Nothing here has been through a show, and no GPU other than an
+Apple M4 Max (and the Windows VM's software renderer) has rendered it.
 
 **Known limit, measured:** at the cheapest Prism setting a hard black-to-white
 edge leaves about 5 of 255 of ripple in the fringe. Each wavelength sample reads

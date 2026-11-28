@@ -24,18 +24,19 @@ nothing else changing.
 growing with distance from the optical centre, and the flat areas untouched, because that's what
 a real lens does.*
 
-> **Before you rely on this:** 25 automated checks pass from a clean universal build. The GLSL
+> **Before you rely on this:** 27 automated checks pass from a clean universal build. The GLSL
 > field agrees with an independent C++ implementation to 7e-07 of a frame width across all four
 > geometries (with a control case that has to disagree), the rendered channel offsets match the
 > displacement the controls asked for to better than a pixel, and the reaction arithmetic is
 > proved identical whether the host counts in milliseconds or seconds.
 >
 > **It's been loaded into Resolume Arena and confirmed working**, which is the one thing none of
-> those checks could establish. The OpenFX build renders as a tool on Resolve's Fusion page from
-> v0.1.8, which fixed every render failing there. Still open: the **OpenFX build has never been
-> run on Resolve's other pages**, in Nuke, Natron or Vegas; the **Windows build is compiled in CI
-> and has never been run**; no GPU other than an Apple M4 Max has rendered it; and none of it has
-> been through a show.
+> those checks could establish. From v0.1.9 it's been checked in Arena 7.29 on macOS, where all
+> twelve presets recall exactly, and in Arena 7.27.1 on Windows with software rendering. The
+> OpenFX build renders as a tool on Resolve's Fusion page from v0.1.8, which fixed every render
+> failing there. Still open: the **OpenFX build has never been run on Resolve's other pages**, in
+> Nuke, Natron or Vegas; no graphics hardware other than an Apple M4 Max has rendered it; and none
+> of it has been through a show.
 >
 > This codebase was created with AI assistance, directed and reviewed by a human author.
 
@@ -137,11 +138,57 @@ what stops the effect reading as a tremolo.
 
 ---
 
+## Presets
+
+**Preset** picks one of eight looks, each a fault with a cause:
+
+| Preset | What went wrong |
+| --- | --- |
+| **Uncorrected Lens** | A lens nobody corrected: small, radial, in the corners, weighted to edges. The one that could pass for an accident. |
+| **Misregistered** | The 1990s channel offset, straight: linear, hard, three samples. |
+| **Prism** | A prism across the lens, with enough samples that the fringe is a spectrum. |
+| **Kick Punch** | The kick drum wired to the optics. Silence renders clean. |
+| **Bass Bloom** | Bass pumps the whole dispersion, with the level breathing alongside it. |
+| **Cymbal Sizzle** | Hats and cymbals only, working in the middle of the frame as well as the corners. |
+| **Wrung Out** | Tangential: the picture wrung round the centre rather than pushed out of it. |
+| **Abomination** | Turbulent, drifting, every source driving at once. |
+
+A preset never moves the **optical centre**, because that's where your subject is in your own
+footage, and never touches **Sync**, **Show Field** or **Mix**. So the presets with a beat do
+nothing audible until you set Sync to **Locked** yourself: a preset that switched the transport
+under a running show would be worse. Move any control a preset covers and Preset goes back to
+**Custom**.
+
+### Presets in Resolume's own menu
+
+From v0.1.9 Resolume's own preset menu, the dropdown at the top of the effect's panel, has twelve:
+the eight above, which also set the Preset control so the two agree, plus four the control
+doesn't have.
+
+- **Three Strip**: the red and blue strips slipped vertically, hard-edged.
+- **Heat Haze**: a small turbulent shimmer, drifting.
+- **Vortex**: the picture wrung round the centre in a full spectrum, hard.
+- **Snare Shudder**: a fast, beat-locked shake on the half beat. Like the others with a beat, it
+  needs Sync on **Locked**.
+
+There's nothing to install. The first time Arena or Avenue loads Abomerration, it writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW Abomerration/` before Resolume reads that
+folder, so they're there on the first launch. They leave the optical centre, the **Audio**
+routing, Sync, Show Field, Mix and Arena's own Opacity alone, because those belong to your
+footage and your composition. Abomerration only replaces a preset it wrote and you haven't
+changed: edit one and yours stays, delete one and it stays gone. Delete the whole folder to get
+them all back. Set `STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
+
+---
+
 ## If it looks wrong
 
 **Nothing is happening at all.** Turn on **Show Field**. If the meters are dead, no audio is
 routed (every reactive control starts at zero on purpose). If the field is bright but the picture
 is unchanged, you're looking at a flat region: displacement has nothing to displace.
+
+**A preset with a beat does nothing.** Set **Sync** to **Locked**. Presets leave Sync alone on
+purpose.
 
 **It pumps but the picture never comes apart.** You're on Level rather than the band split.
 

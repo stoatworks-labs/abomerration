@@ -1,0 +1,251 @@
+{
+  "SW Abomerration": {
+    "uid": "AB01",
+    "kind": "effect",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Opacity",
+        "type": "kept"
+      },
+      {
+        "name": "Geometry",
+        "type": "choice",
+        "options": [
+          "Radial",
+          "Linear",
+          "Tangential",
+          "Turbulent"
+        ],
+        "default": "Radial",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Amount",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.2800000011920929
+      },
+      {
+        "name": "Centre X",
+        "type": "kept"
+      },
+      {
+        "name": "Centre Y",
+        "type": "kept"
+      },
+      {
+        "name": "Angle",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Falloff",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Spectrum",
+        "type": "choice",
+        "options": [
+          "RGB Split",
+          "Prism 8",
+          "Prism 16",
+          "Prism 32"
+        ],
+        "default": "Prism 8",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 1.0
+      },
+      {
+        "name": "Turbulence",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.3499999940395355
+      },
+      {
+        "name": "Drift",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4000000059604645
+      },
+      {
+        "name": "Red Push",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Green Push",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Blue Push",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Audio",
+        "type": "choice",
+        "options": [
+          "Local",
+          "Composition",
+          "External"
+        ],
+        "default": "Composition",
+        "values": [
+          2.0,
+          0.0,
+          1.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Sync",
+        "type": "kept"
+      },
+      {
+        "name": "Beat Depth",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Beat Decay",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.44999998807907104
+      },
+      {
+        "name": "Division",
+        "type": "choice",
+        "options": [
+          "1/4 Beat",
+          "1/2 Beat",
+          "Beat",
+          "2 Beats",
+          "Bar",
+          "2 Bars"
+        ],
+        "default": "Beat",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "default_value": 2.0
+      },
+      {
+        "name": "Level Depth",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Band Depth",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Band Route",
+        "type": "choice",
+        "options": [
+          "Natural",
+          "Inverted",
+          "Bass Only",
+          "Treble Only"
+        ],
+        "default": "Natural",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Edges",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Fringe",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Show Field",
+        "type": "kept"
+      },
+      {
+        "name": "Mix",
+        "type": "kept"
+      },
+      {
+        "name": "Preset",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Uncorrected Lens",
+          "Misregistered",
+          "Prism",
+          "Kick Punch",
+          "Bass Bloom",
+          "Cymbal Sizzle",
+          "Wrung Out",
+          "Abomination"
+        ],
+        "default": "Custom",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "default_value": 0.0
+      }
+    ]
+  }
+}

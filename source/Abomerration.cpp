@@ -4,6 +4,7 @@
 //this one out (SDK b1afaf9), so it has to be reached for by hand.
 #include <ffglex/FFGLScopedFBOBinding.h>
 
+#include "ArenaPresets.h"
 #include "Diag.h"
 #include "Shaders.h"
 
@@ -203,6 +204,12 @@ Abomerration::Abomerration()
 	FFGLLog::LogToHost( "Created Abomerration effect" );
 
 	diag::init();
+
+	// Resolume's own preset menu. Here and not in InitGL: the SDK builds a
+	// prototype instance when the plugin loads, before Arena lists its presets,
+	// so they are there on the first launch. Writes nothing outside Arena or
+	// Avenue.
+	stoatworks::arena_presets::installBundled( &diag::info );
 }
 
 controls::HostValues Abomerration::hostValues() const

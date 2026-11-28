@@ -1,0 +1,257 @@
+{
+  "SW Abomerration": {
+    "kind": "effect",
+    "uid": "AB01",
+    "keep": [
+      "Centre X",
+      "Centre Y",
+      "Audio",
+      "Sync",
+      "Show Field",
+      "Mix",
+      "Opacity"
+    ],
+    "presets": [
+      {
+        "name": "Uncorrected Lens",
+        "params": {
+          "Geometry": "Radial",
+          "Amount": 0.12,
+          "Angle": 0.5,
+          "Falloff": 0.68,
+          "Spectrum": "Prism 16",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 0.0,
+          "Beat Decay": 0.45,
+          "Division": "Beat",
+          "Level Depth": 0.0,
+          "Band Depth": 0.0,
+          "Band Route": "Natural",
+          "Edges": 0.85,
+          "Fringe": 0.2,
+          "Preset": "Uncorrected Lens"
+        }
+      },
+      {
+        "name": "Misregistered",
+        "params": {
+          "Geometry": "Linear",
+          "Amount": 0.2,
+          "Angle": 0.5,
+          "Falloff": 0.5,
+          "Spectrum": "RGB Split",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 0.0,
+          "Beat Decay": 0.45,
+          "Division": "Beat",
+          "Level Depth": 0.0,
+          "Band Depth": 0.0,
+          "Band Route": "Natural",
+          "Edges": 0.0,
+          "Fringe": 0.0,
+          "Preset": "Misregistered"
+        }
+      },
+      {
+        "name": "Prism",
+        "params": {
+          "Geometry": "Linear",
+          "Amount": 0.34,
+          "Angle": 0.3,
+          "Falloff": 0.5,
+          "Spectrum": "Prism 32",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 0.0,
+          "Beat Decay": 0.45,
+          "Division": "Beat",
+          "Level Depth": 0.0,
+          "Band Depth": 0.0,
+          "Band Route": "Natural",
+          "Edges": 0.55,
+          "Fringe": 0.45,
+          "Preset": "Prism"
+        }
+      },
+      {
+        "name": "Kick Punch",
+        "params": {
+          "Geometry": "Radial",
+          "Amount": 0.55,
+          "Angle": 0.5,
+          "Falloff": 0.55,
+          "Spectrum": "Prism 8",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 1.0,
+          "Beat Decay": 0.72,
+          "Division": "Beat",
+          "Level Depth": 0.0,
+          "Band Depth": 0.0,
+          "Band Route": "Natural",
+          "Edges": 0.3,
+          "Fringe": 0.25,
+          "Preset": "Kick Punch"
+        }
+      },
+      {
+        "name": "Bass Bloom",
+        "params": {
+          "Geometry": "Radial",
+          "Amount": 0.45,
+          "Angle": 0.5,
+          "Falloff": 0.5,
+          "Spectrum": "Prism 16",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 0.0,
+          "Beat Decay": 0.45,
+          "Division": "Beat",
+          "Level Depth": 0.35,
+          "Band Depth": 0.75,
+          "Band Route": "Bass Only",
+          "Edges": 0.4,
+          "Fringe": 0.3,
+          "Preset": "Bass Bloom"
+        }
+      },
+      {
+        "name": "Cymbal Sizzle",
+        "params": {
+          "Geometry": "Radial",
+          "Amount": 0.3,
+          "Angle": 0.5,
+          "Falloff": 0.34,
+          "Spectrum": "Prism 8",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 0.0,
+          "Beat Decay": 0.45,
+          "Division": "1/4 Beat",
+          "Level Depth": 0.0,
+          "Band Depth": 0.9,
+          "Band Route": "Treble Only",
+          "Edges": 0.7,
+          "Fringe": 0.55,
+          "Preset": "Cymbal Sizzle"
+        }
+      },
+      {
+        "name": "Wrung Out",
+        "params": {
+          "Geometry": "Tangential",
+          "Amount": 0.42,
+          "Angle": 0.5,
+          "Falloff": 0.6,
+          "Spectrum": "Prism 16",
+          "Turbulence": 0.35,
+          "Drift": 0.0,
+          "Red Push": 0.5,
+          "Green Push": 0.5,
+          "Blue Push": 0.5,
+          "Beat Depth": 0.3,
+          "Beat Decay": 0.55,
+          "Division": "Bar",
+          "Level Depth": 0.0,
+          "Band Depth": 0.0,
+          "Band Route": "Natural",
+          "Edges": 0.25,
+          "Fringe": 0.3,
+          "Preset": "Wrung Out"
+        }
+      },
+      {
+        "name": "Abomination",
+        "params": {
+          "Geometry": "Turbulent",
+          "Amount": 0.8,
+          "Angle": 0.5,
+          "Falloff": 0.5,
+          "Spectrum": "Prism 16",
+          "Turbulence": 0.55,
+          "Drift": 0.45,
+          "Red Push": 0.68,
+          "Green Push": 0.5,
+          "Blue Push": 0.32,
+          "Beat Depth": 0.55,
+          "Beat Decay": 0.6,
+          "Division": "Beat",
+          "Level Depth": 0.45,
+          "Band Depth": 0.85,
+          "Band Route": "Natural",
+          "Edges": 0.0,
+          "Fringe": 0.7,
+          "Preset": "Abomination"
+        }
+      },
+      {
+        "name": "Three Strip",
+        "params": {
+          "Geometry": "Linear",
+          "Amount": 0.26,
+          "Angle": 0.75,
+          "Spectrum": "RGB Split",
+          "Drift": 0.0,
+          "Red Push": 0.66,
+          "Blue Push": 0.34
+        }
+      },
+      {
+        "name": "Heat Haze",
+        "params": {
+          "Geometry": "Turbulent",
+          "Amount": 0.16,
+          "Spectrum": "Prism 8",
+          "Turbulence": 0.72,
+          "Drift": 0.6,
+          "Fringe": 0.15
+        }
+      },
+      {
+        "name": "Vortex",
+        "params": {
+          "Geometry": "Tangential",
+          "Amount": 0.8,
+          "Falloff": 0.3,
+          "Spectrum": "Prism 16",
+          "Turbulence": 0.5,
+          "Drift": 0.5,
+          "Fringe": 0.4
+        }
+      },
+      {
+        "name": "Snare Shudder",
+        "params": {
+          "Geometry": "Linear",
+          "Amount": 0.5,
+          "Spectrum": "Prism 8",
+          "Turbulence": 0.6,
+          "Beat Depth": 0.85,
+          "Beat Decay": 0.3,
+          "Division": "1/2 Beat",
+          "Fringe": 0.25
+        }
+      }
+    ]
+  }
+}
