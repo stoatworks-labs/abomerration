@@ -228,7 +228,10 @@ controls make sense in a real inspector.
   plugin-bench gate: the plugin registers with the right name, id and category,
   every control the host reports matches the declared one (name, order, type,
   range, default), the presets are written on first launch and recall exactly,
-  and the frame has content. That says nothing about a vendor graphics driver.
+  the frame has content, and all 23 controls the gate can drive move the
+  picture (six of them once the control they depend on is set; the three
+  audio-driven ones need a sound device the VM doesn't have). Arena stayed up
+  and logged no shader errors. That says nothing about a vendor graphics driver.
 
 Still not done: the **OpenFX build has only been run on Resolve's Fusion page**
 (v0.1.8 renders there as a tool in DaVinci Resolve Studio 21.1 on macOS, where
