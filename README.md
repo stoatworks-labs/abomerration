@@ -48,16 +48,16 @@ Nothing gets uploaded.
 
 ## Download
 
-**[v0.1.9](https://github.com/stoatworks-labs/abomerration/releases/tag/v0.1.9)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v0.1.10](https://github.com/stoatworks-labs/abomerration/releases/tag/v0.1.10)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`abomerration-0.1.9-macos-universal.dmg`](https://github.com/stoatworks-labs/abomerration/releases/download/v0.1.9/abomerration-0.1.9-macos-universal.dmg) | 267 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`abomerration-0.1.10-macos-universal.dmg`](https://github.com/stoatworks-labs/abomerration/releases/download/v0.1.10/abomerration-0.1.10-macos-universal.dmg) | 267 KB |
 | Universal (Apple Silicon + Intel) · .zip archive | [`abomerration-macos-universal.zip`](https://github.com/stoatworks-labs/abomerration/releases/latest/download/abomerration-macos-universal.zip) | 223 KB |
-| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`abomerration-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/abomerration/releases/latest/download/abomerration-ofx-macos-universal.zip) | 260 KB |
+| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`abomerration-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/abomerration/releases/latest/download/abomerration-ofx-macos-universal.zip) | 261 KB |
 
 </details>
 
@@ -66,7 +66,7 @@ Nothing gets uploaded.
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`abomerration-0.1.9-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/abomerration/releases/download/v0.1.9/abomerration-0.1.9-windows-x86_64-setup.exe) | 267 KB |
+| x64 · .exe installer | [`abomerration-0.1.10-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/abomerration/releases/download/v0.1.10/abomerration-0.1.10-windows-x86_64-setup.exe) | 267 KB |
 | x64 · .zip archive | [`abomerration-windows-x86_64.zip`](https://github.com/stoatworks-labs/abomerration/releases/latest/download/abomerration-windows-x86_64.zip) | 143 KB |
 | x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`abomerration-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/abomerration/releases/latest/download/abomerration-ofx-windows-x86_64.zip) | 77 KB |
 
